@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">الخزنة الآمنة</string>
+    <string name="username_label">اسم المستخدم</string>
+    <string name="password_label">كلمة المرور</string>
+    <string name="login_button">تسجيل الدخول</string>
+    <string name="switch_language_label">English</string>
+    <string name="error_empty_credentials">لا يمكن أن يكون اسم المستخدم وكلمة المرور فارغين</string>
+    <string name="error_invalid_credentials">بيانات الدخول غير صحيحة</string>
+    <string name="login_success_message">تم تسجيل الدخول بنجاح!</string>
+    <string name="scanner_title">الرفع والتحقق</string>
+    <string name="scanner_instructions">التقط صورة أو اخترها للتشفير والرفع</string>
+    <string name="open_camera_button">فتح الكاميرا</string>
+    <string name="open_gallery_button">فتح المعرض</string>
+    <string name="upload_verify_button">الرفع والتحقق</string>
+    <string name="clear_button">إلغاء</string>
+    <string name="logout_button">تسجيل الخروج</string>
+    <string name="result_screen_title">نتيجة التحقق</string>
+    <string name="upload_success_header">تم رفع الصورة والتحقق بنجاح</string>
+    <string name="upload_failure_header">فشل رفع الصورة</string>
+    <string name="scan_another_button">رفع صورة أخرى</string>
+    <string name="preview_image_button">معاينة الصورة المرفوعة</string>
+    <string name="loading_image">جاري تحميل الصورة...</string>
+    <string name="vault_id_label">معرّف الخزنة</string>
+    <string name="please_select_image_message">الرجاء التقاط صورة أو اختيارها أولاً</string>
+</resources>

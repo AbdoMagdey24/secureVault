@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">SecureVault</string>
+    <string name="username_label">Username</string>
+    <string name="password_label">Password</string>
+    <string name="login_button">Login</string>
+    <string name="switch_language_label">العربية</string>
+    <string name="error_empty_credentials">Username and password cannot be empty</string>
+    <string name="error_invalid_credentials">Invalid credentials</string>
+    <string name="login_success_message">Login successful!</string>
+    <string name="scanner_title">Upload &amp; Verify</string>
+    <string name="scanner_instructions">Capture or pick an image to encrypt and upload</string>
+    <string name="open_camera_button">Open Camera</string>
+    <string name="open_gallery_button">Open Gallery</string>
+    <string name="upload_verify_button">Upload &amp; Verify</string>
+    <string name="clear_button">Clear</string>
+    <string name="logout_button">Logout</string>
+    <string name="result_screen_title">Verification Result</string>
+    <string name="upload_success_header">Upload &amp; Verification Succeeded</string>
+    <string name="upload_failure_header">Upload Failed</string>
+    <string name="scan_another_button">Upload Another Image</string>
+    <string name="preview_image_button">Preview Uploaded Image</string>
+    <string name="loading_image">Loading image...</string>
+    <string name="vault_id_label">Vault ID</string>
+    <string name="please_select_image_message">Please capture or pick an image first</string>
+</resources>

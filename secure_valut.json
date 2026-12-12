@@ -1,0 +1,237 @@
+{
+  "uuid": "2c0dedf3-1ceb-46c3-8ff3-50032ddf339e",
+  "lastMigration": 33,
+  "name": "Secure valut",
+  "endpointPrefix": "api/v1",
+  "latency": 0,
+  "port": 3000,
+  "hostname": "0.0.0.0",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "99d4cf02-aa41-47d6-bccf-9336bf71a2b6",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "auth/login",
+      "responses": [
+        {
+          "uuid": "0e1d3078-943b-4bac-b829-32d72863c84a",
+          "body": "{\n  \"accessToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.securevault_token_2026\",\n  \"userId\": \"USR-901\",\n  \"expiresIn\": 3600\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "21f2c05a-7dc0-47a6-803c-ad84dcb44e72",
+          "body": "{\n  \"message\": \"Invalid credentials\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "de1d5413-a5d1-479e-b09d-9df147cc8a97",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "vault/verify",
+      "responses": [
+        {
+          "uuid": "309e8f74-b186-4c93-97f3-dc5e72be1ca9",
+          "body": "{\n  \"status\": \"VERIFIED\",\n  \"vaultId\": \"VLT-2026-EG\",\n  \"message\": \"Access granted to SecureVault\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "680d2a1a-eba3-4bab-99fd-bb00ea603849",
+          "body": "{\n  \"status\": \"FAILED\",\n  \"vaultId\": \"\",\n  \"message\": \"Invalid or corrupted vault payload\"\n}",
+          "latency": 0,
+          "statusCode": 500,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "589f9e56-775c-41c2-ba12-23ddd4ed48bc",
+      "type": "http",
+      "documentation": "",
+      "method": "get",
+      "endpoint": "vault/image",
+      "responses": [
+        {
+          "uuid": "a70e8f8d-031a-4b80-8b88-3ebd4aba24cb",
+          "body": "{\n  \"vaultId\": \"VLT-2026-EG\",\n  \"imageBase64\": \"iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAIAAAD/gAIDAAAAb0lEQVR4nO3QMQEAAAgDoGly/45jBw8gSe2uOQc2Z8HMWTBzFsycBTNnwcwZMHMWzJwFM2fBzFkwcxbMnAUzZ8HMWTBzFsycBTNnwcwZMHMWzJwFM2fBzFkwcxbMnAUzZ8HMWTBzFsycBTNnwQ7s8wI576+xGAAAAABJRU5ErkJggg==\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "248e307f-673c-4275-8a4a-7f2239ba4bad",
+      "type": "http",
+      "documentation": "",
+      "method": "post",
+      "endpoint": "auth/logout",
+      "responses": [
+        {
+          "uuid": "0fa2025d-c456-4886-8359-d54ff886b0b7",
+          "body": "{\n  \"status\": \"LOGGED_OUT\",\n  \"message\": \"Session terminated successfully\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "99d4cf02-aa41-47d6-bccf-9336bf71a2b6"
+    },
+    {
+      "type": "route",
+      "uuid": "de1d5413-a5d1-479e-b09d-9df147cc8a97"
+    },
+    {
+      "type": "route",
+      "uuid": "589f9e56-775c-41c2-ba12-23ddd4ed48bc"
+    },
+    {
+      "type": "route",
+      "uuid": "248e307f-673c-4275-8a4a-7f2239ba4bad"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}
