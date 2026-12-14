@@ -24,6 +24,7 @@ kotlin {
     }
     sourceSets {
         commonMain.dependencies {
+            implementation(project(":core:security"))
             implementation(libs.multiplatform.settings)
         }
         commonTest.dependencies {

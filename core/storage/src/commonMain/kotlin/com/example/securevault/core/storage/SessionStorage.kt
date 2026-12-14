@@ -1,5 +1,6 @@
 package com.example.securevault.core.storage
 
+import com.example.securevault.core.security.Encryptor
 import com.russhwolf.settings.Settings
 
 interface SessionStorage {
@@ -12,8 +13,8 @@ interface SessionStorage {
 }
 
 class DefaultSessionStorage(
-    private val settings: Settings = createEncryptedSettings(),
-    private val encryptor: ValueEncryptor = ValueEncryptor()
+    private val encryptor: Encryptor,
+    private val settings: Settings = createEncryptedSettings()
 ) : SessionStorage {
 
     override fun saveToken(token: String) {

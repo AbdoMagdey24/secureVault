@@ -44,6 +44,7 @@ kotlin {
             implementation(project(":core:platform"))
             api(project(":core:storage"))
             api(project(":core:network"))
+            api(project(":core:security"))
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
             implementation(libs.compose.runtime)

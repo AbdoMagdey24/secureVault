@@ -27,6 +27,7 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":core:platform"))
             implementation(project(":core:storage"))
+            implementation(project(":core:security"))
             api(libs.ktor.client.core)
             implementation(libs.ktor.client.contentNegotiation)
             implementation(libs.ktor.serialization.kotlinxJson)

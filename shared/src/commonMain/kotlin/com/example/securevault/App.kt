@@ -5,7 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import com.example.securevault.core.storage.DefaultSessionStorage
+import com.example.securevault.core.storage.SessionStorage
 import com.example.securevault.domain.model.VaultVerificationResult
 import com.example.securevault.presentation.login.LoginScreen
 import com.example.securevault.presentation.login.LoginViewModel
@@ -26,7 +26,11 @@ sealed interface Screen {
 @Composable
 fun App() {
     KoinContext {
-        val sessionStorage = remember { DefaultSessionStorage() }
+        val sessionStorage: SessionStorage = remember {
+            object : KoinComponent {
+                val storage: SessionStorage by inject()
+            }.storage
+        }
         var currentScreen by remember { mutableStateOf<Screen>(Screen.Login) }
 
         val loginViewModel: LoginViewModel = remember {

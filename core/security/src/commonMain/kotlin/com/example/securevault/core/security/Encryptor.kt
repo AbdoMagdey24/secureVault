@@ -1,6 +1,6 @@
-package com.example.securevault.core.storage
+package com.example.securevault.core.security
 
-expect class ValueEncryptor() {
+interface Encryptor {
     fun encrypt(plainText: String): String
     fun decrypt(cipherText: String): String
 }
