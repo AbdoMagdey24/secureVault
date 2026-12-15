@@ -7,10 +7,13 @@ import com.example.securevault.data.mapper.toDomain
 import com.example.securevault.domain.model.VaultImageModel
 import com.example.securevault.domain.model.VaultVerificationResult
 import com.example.securevault.domain.repository.VaultRepository
+import org.koin.core.annotation.Named
+import org.koin.core.annotation.Single
 
+@Single(binds = [VaultRepository::class])
 class VaultRepositoryImpl(
     private val vaultApiService: VaultApiService,
-    private val payloadEncryptor: Encryptor
+    @Named("network") private val payloadEncryptor: Encryptor
 ) : VaultRepository {
 
     override suspend fun verifyQrCode(rawQrContent: String): Result<VaultVerificationResult> {

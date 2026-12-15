@@ -8,14 +8,11 @@ import com.example.securevault.domain.usecase.LogoutUseCase
 import com.example.securevault.domain.usecase.VerifyQrCodeUseCase
 import com.example.securevault.localization.changeAppLocale
 import com.example.securevault.presentation.base.BaseViewModel
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onCompletion
-import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import org.koin.core.annotation.Factory
 
+@Factory
 class ScannerViewModel(
     private val verifyQrCodeUseCase: VerifyQrCodeUseCase,
     private val sessionStorage: SessionStorage,

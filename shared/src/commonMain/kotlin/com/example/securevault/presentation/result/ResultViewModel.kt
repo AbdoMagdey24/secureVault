@@ -10,12 +10,14 @@ import com.example.securevault.localization.changeAppLocale
 import com.example.securevault.presentation.base.BaseViewModel
 import com.example.securevault.presentation.scanner.toImageBitmap
 import kotlinx.coroutines.launch
+import org.koin.core.annotation.Factory
 
 sealed interface ResultUiEffect {
     data object NavigateToLogin : ResultUiEffect
     data class ShowSnackbar(val message: String) : ResultUiEffect
 }
 
+@Factory
 class ResultViewModel(
     private val getVaultImageUseCase: GetVaultImageUseCase,
     private val sessionStorage: SessionStorage,
