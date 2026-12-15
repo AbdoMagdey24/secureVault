@@ -7,11 +7,14 @@ import com.example.securevault.core.storage.SessionStorage
 import com.example.securevault.data.mapper.toDomain
 import com.example.securevault.domain.model.AuthSession
 import com.example.securevault.domain.repository.AuthRepository
+import org.koin.core.annotation.Named
+import org.koin.core.annotation.Single
 
+@Single(binds = [AuthRepository::class])
 class AuthRepositoryImpl(
     private val authApiService: AuthApiService,
     private val sessionStorage: SessionStorage,
-    private val payloadEncryptor: Encryptor
+    @Named("network") private val payloadEncryptor: Encryptor
 ) : AuthRepository {
 
     override suspend fun login(username: String, password: String): Result<AuthSession> {

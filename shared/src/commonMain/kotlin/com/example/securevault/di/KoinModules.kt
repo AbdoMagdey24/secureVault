@@ -7,76 +7,65 @@ import com.example.securevault.core.security.Encryptor
 import com.example.securevault.core.security.PlatformAesEncryptor
 import com.example.securevault.core.storage.DefaultSessionStorage
 import com.example.securevault.core.storage.SessionStorage
-import com.example.securevault.data.repository.AuthRepositoryImpl
-import com.example.securevault.data.repository.VaultRepositoryImpl
-import com.example.securevault.domain.repository.AuthRepository
-import com.example.securevault.domain.repository.VaultRepository
-import com.example.securevault.domain.usecase.GetVaultImageUseCase
-import com.example.securevault.domain.usecase.LoginUseCase
-import com.example.securevault.domain.usecase.LogoutUseCase
-import com.example.securevault.domain.usecase.VerifyQrCodeUseCase
-import com.example.securevault.presentation.login.LoginViewModel
-import com.example.securevault.presentation.result.ResultViewModel
-import com.example.securevault.presentation.scanner.ScannerViewModel
+import io.ktor.client.HttpClient
+import org.koin.core.annotation.ComponentScan
+import org.koin.core.annotation.Module
+import org.koin.core.annotation.Named
+import org.koin.core.annotation.Single
 import org.koin.core.context.startKoin
-import org.koin.core.qualifier.named
 import org.koin.dsl.KoinAppDeclaration
-import org.koin.dsl.module
+import org.koin.ksp.generated.module
 
-val NetworkPayloadEncryptor = named("NetworkPayloadEncryptor")
-val LocalStorageEncryptor = named("LocalStorageEncryptor")
-
-val securityModule = module {
-    single<Encryptor>(NetworkPayloadEncryptor) {
-        PlatformAesEncryptor(
+@Module
+class SecurityModule {
+    @Single
+    @Named("network")
+    fun provideNetworkEncryptor(): Encryptor {
+        return PlatformAesEncryptor(
             secretKey = "NetworkPayloadSecretKey32BytesLong!",
             iv = "NetworkPayloadIV16"
         )
     }
-    single<Encryptor>(LocalStorageEncryptor) {
-        PlatformAesEncryptor(
+
+    @Single
+    @Named("storage")
+    fun provideStorageEncryptor(): Encryptor {
+        return PlatformAesEncryptor(
             secretKey = "LocalStorageSecretKey32BytesLong!!",
             iv = "LocalStorageIV16"
         )
     }
 }
 
-val coreModule = module {
-    single<SessionStorage> { DefaultSessionStorage(encryptor = get(LocalStorageEncryptor)) }
-    single { HttpClientFactory.create(get()) }
+@Module
+class NetworkModule {
+    @Single
+    fun provideHttpClient(sessionStorage: SessionStorage): HttpClient {
+        return HttpClientFactory.create(sessionStorage)
+    }
+
+    @Single
+    fun provideAuthApiService(httpClient: HttpClient): AuthApiService {
+        return AuthApiService(httpClient)
+    }
+
+    @Single
+    fun provideVaultApiService(httpClient: HttpClient): VaultApiService {
+        return VaultApiService(httpClient)
+    }
 }
 
-val networkModule = module {
-    single { AuthApiService(get()) }
-    single { VaultApiService(get()) }
+@Module
+class StorageModule {
+    @Single(binds = [SessionStorage::class])
+    fun provideSessionStorage(@Named("storage") encryptor: Encryptor): SessionStorage {
+        return DefaultSessionStorage(encryptor = encryptor)
+    }
 }
 
-val dataModule = module {
-    single<AuthRepository> { AuthRepositoryImpl(get(), get(), get(NetworkPayloadEncryptor)) }
-    single<VaultRepository> { VaultRepositoryImpl(get(), get(NetworkPayloadEncryptor)) }
-}
-
-val domainModule = module {
-    factory { LoginUseCase(get()) }
-    factory { VerifyQrCodeUseCase(get()) }
-    factory { GetVaultImageUseCase(get()) }
-    factory { LogoutUseCase(get()) }
-}
-
-val presentationModule = module {
-    single { LoginViewModel(get()) }
-    single { ScannerViewModel(get(), get(), get()) }
-    single { ResultViewModel(get(), get(), get()) }
-}
-
-val appModules = listOf(
-    securityModule,
-    coreModule,
-    networkModule,
-    dataModule,
-    domainModule,
-    presentationModule
-)
+@Module(includes = [SecurityModule::class, NetworkModule::class, StorageModule::class])
+@ComponentScan("com.example.securevault")
+class AppModule
 
 private var isKoinInitialized = false
 
@@ -84,7 +73,7 @@ fun initKoin(appDeclaration: KoinAppDeclaration = {}) {
     if (!isKoinInitialized) {
         startKoin {
             appDeclaration()
-            modules(appModules)
+            modules(AppModule().module)
         }
         isKoinInitialized = true
     }

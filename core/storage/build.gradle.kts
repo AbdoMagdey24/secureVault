@@ -25,6 +25,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core:security"))
+            api(libs.koin.annotations)
             implementation(libs.multiplatform.settings)
         }
         commonTest.dependencies {

@@ -4,12 +4,10 @@ import androidx.lifecycle.viewModelScope
 import com.example.securevault.domain.usecase.LoginUseCase
 import com.example.securevault.localization.changeAppLocale
 import com.example.securevault.presentation.base.BaseViewModel
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onCompletion
-import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.*
+import org.koin.core.annotation.Factory
 
+@Factory
 class LoginViewModel(
     private val loginUseCase: LoginUseCase
 ) : BaseViewModel<LoginUiState, LoginUiEffect>(LoginUiState()) {

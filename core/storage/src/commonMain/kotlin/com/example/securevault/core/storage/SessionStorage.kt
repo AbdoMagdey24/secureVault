@@ -2,6 +2,7 @@ package com.example.securevault.core.storage
 
 import com.example.securevault.core.security.Encryptor
 import com.russhwolf.settings.Settings
+import org.koin.core.annotation.Named
 
 interface SessionStorage {
     fun saveToken(token: String)
@@ -13,7 +14,7 @@ interface SessionStorage {
 }
 
 class DefaultSessionStorage(
-    private val encryptor: Encryptor,
+    @Named("storage") private val encryptor: Encryptor,
     private val settings: Settings = createEncryptedSettings()
 ) : SessionStorage {
 
