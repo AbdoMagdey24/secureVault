@@ -4,6 +4,7 @@ import com.example.securevault.core.network.api.AuthApiService
 import com.example.securevault.core.network.dto.LoginRequestDto
 import com.example.securevault.core.security.Encryptor
 import com.example.securevault.core.storage.SessionStorage
+import com.example.securevault.core.util.safeSuspendCall
 import com.example.securevault.data.mapper.toDomain
 import com.example.securevault.domain.model.AuthSession
 import com.example.securevault.domain.repository.AuthRepository
@@ -18,7 +19,7 @@ class AuthRepositoryImpl(
 ) : AuthRepository {
 
     override suspend fun login(username: String, password: String): Result<AuthSession> {
-        return runCatching {
+        return safeSuspendCall {
             val encryptedUsername = payloadEncryptor.encrypt(username)
             val encryptedPassword = payloadEncryptor.encrypt(password)
             val response = authApiService.login(LoginRequestDto(encryptedUsername, encryptedPassword))
@@ -30,8 +31,14 @@ class AuthRepositoryImpl(
     }
 
     override suspend fun logout(): Result<Unit> {
-        return runCatching {
-            authApiService.logout()
+        return safeSuspendCall {
+            try {
+                authApiService.logout()
+            } catch (_: Exception) {
+                // Ignore remote logout errors and proceed to clear local session
+            } finally {
+                sessionStorage.clearSession()
+            }
         }
     }
 
