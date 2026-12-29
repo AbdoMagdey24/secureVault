@@ -5,7 +5,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import com.example.securevault.core.storage.SessionStorage
 import com.example.securevault.domain.model.VaultVerificationResult
 import com.example.securevault.presentation.login.LoginScreen
 import com.example.securevault.presentation.login.LoginViewModel
@@ -14,8 +13,7 @@ import com.example.securevault.presentation.result.ResultViewModel
 import com.example.securevault.presentation.scanner.ScannerScreen
 import com.example.securevault.presentation.scanner.ScannerViewModel
 import org.koin.compose.KoinContext
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
+import org.koin.compose.koinInject
 
 sealed interface Screen {
     data object Login : Screen
@@ -26,30 +24,12 @@ sealed interface Screen {
 @Composable
 fun App() {
     KoinContext {
-        val sessionStorage: SessionStorage = remember {
-            object : KoinComponent {
-                val storage: SessionStorage by inject()
-            }.storage
-        }
-        var currentScreen by remember { mutableStateOf<Screen>(Screen.Login) }
+        val backStack = remember { mutableStateListOf<Screen>(Screen.Login) }
+        val currentScreen = backStack.lastOrNull() ?: Screen.Login
 
-        val loginViewModel: LoginViewModel = remember {
-            object : KoinComponent {
-                val vm: LoginViewModel by inject()
-            }.vm
-        }
-
-        val scannerViewModel: ScannerViewModel = remember {
-            object : KoinComponent {
-                val vm: ScannerViewModel by inject()
-            }.vm
-        }
-
-        val resultViewModel: ResultViewModel = remember {
-            object : KoinComponent {
-                val vm: ResultViewModel by inject()
-            }.vm
-        }
+        val loginViewModel: LoginViewModel = koinInject()
+        val scannerViewModel: ScannerViewModel = koinInject()
+        val resultViewModel: ResultViewModel = koinInject()
 
         val loginUiState by loginViewModel.uiState.collectAsState()
         val scannerUiState by scannerViewModel.uiState.collectAsState()
@@ -63,12 +43,12 @@ fun App() {
         val layoutDirection = if (activeLanguageCode == "ar") LayoutDirection.Rtl else LayoutDirection.Ltr
 
         val performLogout = {
-            sessionStorage.clearSession()
             scannerViewModel.resetState()
             resultViewModel.resetState()
             loginViewModel.onUsernameChanged("")
             loginViewModel.onPasswordChanged("")
-            currentScreen = Screen.Login
+            backStack.clear()
+            backStack.add(Screen.Login)
         }
 
         CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
@@ -92,7 +72,7 @@ fun App() {
                             LoginScreen(
                                 viewModel = loginViewModel,
                                 onNavigateToScanner = { _ ->
-                                    currentScreen = Screen.Scanner
+                                    backStack.add(Screen.Scanner)
                                 }
                             )
                         }
@@ -103,7 +83,7 @@ fun App() {
                                     performLogout()
                                 },
                                 onNavigateToResult = { verification ->
-                                    currentScreen = Screen.Result(verification)
+                                    backStack.add(Screen.Result(verification))
                                 }
                             )
                         }
@@ -114,7 +94,8 @@ fun App() {
                                 onScanAnother = {
                                     scannerViewModel.resetState()
                                     resultViewModel.resetState()
-                                    currentScreen = Screen.Scanner
+                                    backStack.clear()
+                                    backStack.add(Screen.Scanner)
                                 },
                                 onLogout = {
                                     performLogout()

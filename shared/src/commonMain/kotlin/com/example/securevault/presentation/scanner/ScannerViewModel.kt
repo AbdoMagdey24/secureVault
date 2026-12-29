@@ -1,21 +1,18 @@
 package com.example.securevault.presentation.scanner
 
 import androidx.lifecycle.viewModelScope
-import com.example.securevault.core.storage.SessionStorage
 import com.example.securevault.core.util.toBase64String
 import com.example.securevault.domain.model.VaultVerificationResult
 import com.example.securevault.domain.usecase.LogoutUseCase
 import com.example.securevault.domain.usecase.VerifyQrCodeUseCase
 import com.example.securevault.localization.changeAppLocale
 import com.example.securevault.presentation.base.BaseViewModel
-import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import org.koin.core.annotation.Factory
 
 @Factory
 class ScannerViewModel(
     private val verifyQrCodeUseCase: VerifyQrCodeUseCase,
-    private val sessionStorage: SessionStorage,
     private val logoutUseCase: LogoutUseCase
 ) : BaseViewModel<ScannerState, ScannerEffect>(ScannerState()) {
 
@@ -45,13 +42,10 @@ class ScannerViewModel(
     }
 
     private fun verifyQr(rawContent: String) {
-        flow {
-            emit(verifyQrCodeUseCase(rawContent))
-        }
-            .onStart {
-                setState { copy(isLoading = true, errorMessage = null, verificationResult = null) }
-            }
-            .onEach { result ->
+        viewModelScope.launch {
+            setState { copy(isLoading = true, errorMessage = null, verificationResult = null) }
+            try {
+                val result = verifyQrCodeUseCase(rawContent)
                 result.onSuccess { verification ->
                     setState { copy(isLoading = false, verificationResult = verification) }
                     setEffect(ScannerEffect.NavigateToResult(verification))
@@ -61,17 +55,10 @@ class ScannerViewModel(
                     setState { copy(isLoading = false, errorMessage = msg, verificationResult = failureResult) }
                     setEffect(ScannerEffect.NavigateToResult(failureResult))
                 }
-            }
-            .catch { e ->
-                val msg = e.message ?: "Upload failed"
-                val failureResult = VaultVerificationResult(isVerified = false, vaultId = "", message = msg)
-                setState { copy(isLoading = false, errorMessage = msg, verificationResult = failureResult) }
-                setEffect(ScannerEffect.NavigateToResult(failureResult))
-            }
-            .onCompletion {
+            } finally {
                 setState { copy(isLoading = false) }
             }
-            .launchIn(viewModelScope)
+        }
     }
 
     fun resetState() {
@@ -81,7 +68,6 @@ class ScannerViewModel(
     private fun logout() {
         viewModelScope.launch {
             logoutUseCase()
-            sessionStorage.clearSession()
             resetState()
             setEffect(ScannerEffect.NavigateToLogin)
         }
